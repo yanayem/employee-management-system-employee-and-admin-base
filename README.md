@@ -2,6 +2,9 @@
 
 A powerful, feature-rich Employee Management System built with **Django 4.2**. This platform streamlines HR operations, automates attendance tracking, manages payroll, and provides a collaborative environment for project oversight and performance evaluation.
 
+**Live Demo:** [https://employee-management-system-employee-and.onrender.com/](https://employee-management-system-employee-and.onrender.com/)  
+*(Render free tier: first load may take ~30s)*
+
 ---
 
 ## 🌟 Key Features
@@ -27,7 +30,6 @@ A powerful, feature-rich Employee Management System built with **Django 4.2**. T
 *   **Advanced Payroll:** Generate monthly records, manage gross salary/deductions, and upload payslip PDFs.
 *   **Project Management:** Assign tasks, set priorities (Low/Medium/High), and track overall team success rates.
 *   **Mass Notifications:** Broadcast announcements to the entire team via a real-time notification system.
-*   **Admin UI:** Enhanced with **Django Jazzmin** for a modern, responsive management experience.
 
 ---
 
@@ -76,8 +78,8 @@ The system features a clean, professional "Enterprise Pulse" design language, op
 *   **Framework:** Django 4.2.16
 *   **Frontend:** HTML5, CSS3, JavaScript, Tailwind CSS (via templates)
 *   **Database:** SQLite (Development) / PostgreSQL (Production ready)
-*   **UI Components:** Django Jazzmin, FontAwesome Icons
-*   **File Storage:** Cloudinary (for Avatars & Documents)
+*   **UI Components:** FontAwesome Icons
+*   **File Storage:** Local media storage (`media/`)
 *   **Static Assets:** WhiteNoise
 *   **Tools:** ReportLab (PDF Generation), HTMX (Interactive UI)
 
@@ -108,13 +110,6 @@ Create a `.env` file or update `settings.py` with:
 # Email Settings (for notifications)
 EMAIL_HOST_USER = 'your-email@gmail.com'
 EMAIL_HOST_PASSWORD = 'your-app-password'
-
-# Cloudinary (for media hosting)
-CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': 'your_name',
-    'API_KEY': 'your_key',
-    'API_SECRET': 'your_secret'
-}
 ```
 
 ### 4. Database Setup
