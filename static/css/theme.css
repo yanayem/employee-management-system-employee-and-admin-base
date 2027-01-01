@@ -11,7 +11,7 @@
     --primary-hover: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
 }
 
-.dark {
+html.dark {
     --bg-primary: #0f172a;
     --bg-secondary: #1e293b;
     --bg-tertiary: #334155;
@@ -19,6 +19,7 @@
     --text-secondary: #cbd5e1;
     --border-color: #334155;
     --shadow: rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
 }
 
 /* Helper Classes */
@@ -35,8 +36,22 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-body.dark, .dark body {
+html.dark body {
     background-color: #020617 !important; /* slate-950 */
+    color: var(--text-primary);
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]),
+html.dark select,
+html.dark textarea {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+html.dark select option {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
 }
 
 /* Component Styles */
@@ -85,17 +100,17 @@ body.dark, .dark body {
     color: #991b1b;
 }
 
-.dark .status-pending, .dark .status-late {
+html.dark .status-pending, html.dark .status-late {
     background-color: rgba(251, 191, 36, 0.2);
     color: #fbbf24;
 }
 
-.dark .status-approved, .dark .status-present, .dark .status-completed {
+html.dark .status-approved, html.dark .status-present, html.dark .status-completed {
     background-color: rgba(52, 211, 153, 0.2);
     color: #34d399;
 }
 
-.dark .status-rejected, .dark .status-absent, .dark .status-overdue {
+html.dark .status-rejected, html.dark .status-absent, html.dark .status-overdue {
     background-color: rgba(248, 113, 113, 0.2);
     color: #f87171;
 }
