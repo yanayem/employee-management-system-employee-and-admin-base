@@ -235,11 +235,10 @@ def attendance_view(request):
             else:
                 messages.warning(request, f"You already checked in at {attendance_record.check_in.strftime('%H:%M')}")
         elif action == "check_out":
-            if not attendance_record.check_out:
+            if not attendance_record.check_in:
+                messages.error(request, "You must check in before checking out.")
+            elif not attendance_record.check_out:
                 attendance_record.check_out = current_time
-                # if check_in not set yet, mark as Late
-                if not attendance_record.check_in:
-                    attendance_record.status = "Late"
                 attendance_record.save()
                 messages.success(request, f"Checked out at {current_time.strftime('%H:%M')}")
             else:
@@ -286,10 +285,10 @@ def leave_view(request):
     employee = get_logged_in_employee(request)
     if not employee:
         messages.error(request, "You are not logged in as an employee.")
-        return redirect("accounts:login")
+        return redirect("accounts:employee_login_page")
 
     if request.method == "POST":
-        form = LeaveRequestForm(request.POST)
+        form = LeaveRequestForm(request.POST, employee=employee)
         if form.is_valid():
             leave_request = form.save(commit=False)
             leave_request.employee = employee
@@ -332,10 +331,10 @@ def apply_leave_view(request):
     employee = get_logged_in_employee(request)
     if not employee:
         messages.error(request, "You are not logged in as an employee.")
-        return redirect("accounts:login")
+        return redirect("accounts:employee_login_page")
 
     if request.method == "POST":
-        form = LeaveRequestForm(request.POST)
+        form = LeaveRequestForm(request.POST, employee=employee)
         if form.is_valid():
             leave_request = form.save(commit=False)
             leave_request.employee = employee
@@ -357,7 +356,7 @@ def apply_leave_view(request):
 def payroll_view(request):
     employee = get_logged_in_employee(request)
     if not employee:
-        return redirect("accounts:login")
+        return redirect("accounts:employee_login_page")
 
     payrolls = Payroll.objects.filter(employee=employee).order_by('-month')
     current_salary = payrolls.first() if payrolls.exists() else None
@@ -405,7 +404,7 @@ from .utils import get_project_status  # if in utils.py
 def projects_view(request):
     employee = get_logged_in_employee(request)
     if not employee:
-        return redirect("accounts:login")
+        return redirect("accounts:employee_login_page")
 
     projects = Project.objects.filter(assigned_to=employee)
 
@@ -468,7 +467,7 @@ from .models import Project
 def project_detail_view(request, pk):
     employee = get_logged_in_employee(request)
     if not employee:
-        return redirect("accounts:login")
+        return redirect("accounts:employee_login_page")
 
     try:
         project = Project.objects.get(pk=pk, assigned_to=employee)

@@ -1,24 +1,30 @@
 from django.shortcuts import render, redirect
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
 
 from django.shortcuts import render
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from accounts.models import EmployeeProfile
 from employees.models import Project, LeaveRequest, Attendance, Performance
 from datetime import datetime, timedelta
 from django.db.models import Count
 
-#@login_required(login_url="/adminportal/admin/")
+#@staff_member_required(login_url='/adminportal/login/')
 import json
 from django.shortcuts import render
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from datetime import datetime, timedelta
 from accounts.models import EmployeeProfile
 from employees.models import Project, LeaveRequest, Attendance, Performance
 
-@login_required(login_url="/adminportal/admin/")
+@staff_member_required(login_url='/adminportal/login/')
 def dashboard_view(request):
     # --- 1. Basic Stats (SQLite Counts) ---
     total_employees = EmployeeProfile.objects.count()
@@ -82,6 +88,8 @@ def dashboard_view(request):
 # Payroll View
 #==============
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from reportlab.pdfgen import canvas
@@ -95,7 +103,7 @@ from datetime import datetime
 #----------------------
 # LIST PAGE
 #----------------------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def payroll_list(request):
     payrolls = Payroll.objects.select_related("employee").order_by("-month")
     return render(request, "adminpayroll.html", {"payrolls": payrolls})
@@ -105,6 +113,8 @@ def payroll_list(request):
 # ADD PAYROLL
 #----------------------
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from employees.models import Payroll
@@ -114,7 +124,7 @@ from datetime import datetime
 #----------------------
 # PAYROLL LIST
 #----------------------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def payroll_list(request):
     payrolls = Payroll.objects.select_related("employee").order_by("-month")
     return render(request, "adminpayroll.html", {"payrolls": payrolls})
@@ -123,7 +133,7 @@ def payroll_list(request):
 #----------------------
 # ADD PAYROLL
 #----------------------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def payroll_add(request):
     employees = EmployeeProfile.objects.all()
 
@@ -172,7 +182,7 @@ def payroll_add(request):
 #----------------------
 # EDIT PAYROLL
 #----------------------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def payroll_edit(request, pk):
     payroll = get_object_or_404(Payroll, pk=pk)
     employees = EmployeeProfile.objects.all()
@@ -222,7 +232,7 @@ def payroll_edit(request, pk):
 #----------------------
 # DELETE PAYROLL
 #----------------------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def payroll_delete(request, pk):
     payroll = get_object_or_404(Payroll, pk=pk)
     payroll.delete()
@@ -239,10 +249,12 @@ from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from employees.models import Payroll
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def payroll_slip(request, pk):
     payroll = get_object_or_404(Payroll, pk=pk)
 
@@ -305,9 +317,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.db.models import Q
 from accounts.models import EmployeeProfile
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_employee_list(request):
     # Admin can see all employees
     employees = EmployeeProfile.objects.all()
@@ -352,7 +366,7 @@ def admin_employee_list(request):
 #----------------------
 # SEND MAIL TO EMPLOYEE
 #----------------------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_employee_message(request, pk):
     employee = get_object_or_404(EmployeeProfile, pk=pk)
 
@@ -385,9 +399,11 @@ from django.contrib import messages
 from accounts.models import EmployeeProfile
 from datetime import datetime
 import re
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_employee_add(request):
     """
     Admin can add a new employee with only name and phone.
@@ -436,7 +452,7 @@ def admin_employee_add(request):
     return render(request, "admin_employee_add.html", {"employee_id": auto_employee_id})
 
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_employee_view(request, pk):
     """
     View to see employee details.
@@ -450,10 +466,12 @@ def admin_employee_view(request, pk):
 from adminpanel.models import Department
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from employees.models import EmployeeProfile
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_employee_edit(request, pk):
     employee = get_object_or_404(EmployeeProfile, pk=pk)
     departments = Department.objects.all()  # ✅ fetch all departments
@@ -475,7 +493,7 @@ def admin_employee_edit(request, pk):
         'departments': departments,  # pass to template
     })
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_employee_activate(request, pk):
     employee = get_object_or_404(EmployeeProfile, pk=pk)
     employee.is_active = True
@@ -484,7 +502,7 @@ def admin_employee_activate(request, pk):
     return redirect('admin_employee_list')
 
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_employee_deactivate(request, pk):
     employee = get_object_or_404(EmployeeProfile, pk=pk)
     
@@ -499,6 +517,8 @@ def admin_employee_deactivate(request, pk):
 #=============================
 
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import Department
@@ -506,7 +526,7 @@ from .forms import DepartmentForm
 from employees.models import Project, Payroll
 from django.db.models import Sum
 
-@login_required(login_url='/admin/')
+@staff_member_required(login_url='/adminportal/login/')
 def admin_department_list(request):
     """
     List all departments, add new department via form/modal.
@@ -524,7 +544,7 @@ def admin_department_list(request):
     })
 
 
-@login_required(login_url='/admin/')
+@staff_member_required(login_url='/adminportal/login/')
 def admin_department_detail(request, pk):
     """
     Show department full info: employees, projects, total payroll
@@ -556,7 +576,7 @@ def admin_department_detail(request, pk):
     })
 
 
-@login_required(login_url='/admin/')
+@staff_member_required(login_url='/adminportal/login/')
 def admin_department_delete(request, pk):
     department = get_object_or_404(Department, pk=pk)
     department.delete()
@@ -569,13 +589,15 @@ def admin_department_delete(request, pk):
 
 
 from django.shortcuts import render, get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from accounts.models import EmployeeProfile
 from employees.models import Attendance
 from django.utils import timezone
 from django.db.models import Q
 
-@login_required(login_url='/admin/')
+@staff_member_required(login_url='/adminportal/login/')
 def admin_attendance_view(request):
     """
     Admin view to check attendance of all employees
@@ -606,7 +628,7 @@ def admin_attendance_view(request):
 # ADMIN ATTENDANCE VIEW
 #----------------------
 
-@login_required(login_url='/admin/')
+@staff_member_required(login_url='/adminportal/login/')
 def admin_attendance_view(request):
     """
     Admin view to check and update attendance of all employees
@@ -659,12 +681,14 @@ def admin_attendance_view(request):
 #======================
 
 from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from accounts.models import EmployeeProfile
 from employees.models import LeaveRequest
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_leave_list(request):
     # Only for admin users
     if not request.user.is_staff:
@@ -679,14 +703,15 @@ def admin_leave_list(request):
     return render(request, "admin_leave_list.html", context)
 
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
+@require_POST
 def admin_leave_update(request, pk, action):
-    if not request.user.is_staff:
-        messages.error(request, "You do not have permission to perform this action.")
-        return redirect("dashboard")
-
     leave = get_object_or_404(LeaveRequest, pk=pk)
-    
+
+    if leave.status != "Pending":
+        messages.warning(request, f"This leave request has already been {leave.status.lower()}.")
+        return redirect("admin_leave_list")
+
     if action.lower() == "approve":
         leave.status = "Approved"
         messages.success(request, f"{leave.employee.full_name}'s leave approved.")
@@ -706,11 +731,13 @@ def admin_leave_update(request, pk, action):
 #======================
 
 from django.shortcuts import render, get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from accounts.models import EmployeeProfile
 from employees.models import Performance
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_performance_list(request):
     if not request.user.is_staff:
         return redirect('dashboard')
@@ -733,7 +760,7 @@ def admin_performance_list(request):
     }
     return render(request, "admin_performance_list.html", context)
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_performance_detail(request, pk):
     if not request.user.is_staff:
         return redirect('dashboard')
@@ -759,12 +786,14 @@ def admin_performance_detail(request, pk):
   
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from accounts.models import EmployeeProfile
 from employees.models import Performance, PerformanceSkill, Skill, Feedback
 
 # ---------- Add/Edit Performance ----------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_performance_edit(request, employee_id):
     if not request.user.is_staff:
         return redirect('dashboard')
@@ -786,7 +815,7 @@ def admin_performance_edit(request, employee_id):
     return render(request, "admin_performance_edit.html", context)
 
 # ---------- Add/Edit Skills ----------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_performance_skill_edit(request, performance_id, skill_id=None):
     if not request.user.is_staff:
         return redirect('dashboard')
@@ -819,7 +848,7 @@ def admin_performance_skill_edit(request, performance_id, skill_id=None):
     return render(request, "admin_performance_skill_form.html", context)
 
 # ---------- Delete Skill ----------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_performance_skill_delete(request, skill_id):
     ps = get_object_or_404(PerformanceSkill, id=skill_id)
     employee_id = ps.performance.employee.id
@@ -828,7 +857,7 @@ def admin_performance_skill_delete(request, skill_id):
     return redirect("admin_performance_detail", pk=employee_id)
 
 # ---------- Add Feedback ----------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_performance_feedback_add(request, performance_id):
     if not request.user.is_staff:
         return redirect('dashboard')
@@ -847,7 +876,7 @@ def admin_performance_feedback_add(request, performance_id):
     return render(request, "admin_performance_feedback_form.html", {"performance": performance})
 
 # ---------- Delete Feedback ----------
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_performance_feedback_delete(request, feedback_id):
     fb = get_object_or_404(Feedback, id=feedback_id)
     employee_id = fb.performance.employee.id
@@ -860,6 +889,8 @@ def admin_performance_feedback_delete(request, feedback_id):
 #------------------------
 
 from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from accounts.models import EmployeeProfile
@@ -868,7 +899,7 @@ from employees.models import Project
 # ===============================
 # Project List
 # ===============================
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_project_list(request):
     if not request.user.is_staff:
         return redirect('dashboard')
@@ -884,7 +915,7 @@ def admin_project_list(request):
 # ===============================
 # Project Detail
 # ===============================
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_project_detail(request, pk):
     if not request.user.is_staff:
         return redirect('dashboard')
@@ -903,7 +934,7 @@ def admin_project_detail(request, pk):
 from datetime import datetime
 from django.core.exceptions import ValidationError
 
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_project_edit(request, pk=None):
     project = None
 
@@ -972,7 +1003,7 @@ def admin_project_edit(request, pk=None):
 # ===============================
 # Delete Project
 # ===============================
-@login_required
+@staff_member_required(login_url='/adminportal/login/')
 def admin_project_delete(request, pk):
     if not request.user.is_staff:
         return redirect('dashboard')
@@ -992,12 +1023,14 @@ def admin_logout(request):
 
 
 from django.shortcuts import render, redirect
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.models import User
 
-@login_required(login_url='/admin/')
+@staff_member_required(login_url='/adminportal/login/')
 def admin_settings(request):
     """
     Admin settings page: profile, password, notifications.
@@ -1059,11 +1092,13 @@ def admin_settings(request):
 #======================
 # Admin Profile View
 #======================
+from django.contrib.admin.views.decorators import staff_member_required
+from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.shortcuts import render, redirect
 
-@login_required(login_url='/admin/')
+@staff_member_required(login_url='/adminportal/login/')
 def admin_profile(request):
     """
     Unified admin profile page with view and edit tabs.

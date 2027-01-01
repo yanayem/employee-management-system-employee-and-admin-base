@@ -50,8 +50,14 @@
                     </td>
                     <td class="px-4 py-2 text-center space-x-2">
                         {% if leave.status == "Pending" %}
-                        <a href="{% url 'admin_leave_update' leave.id 'approve' %}" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-md text-sm">Approve</a>
-                        <a href="{% url 'admin_leave_update' leave.id 'reject' %}" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md text-sm">Reject</a>
+                        <form method="post" action="{% url 'admin_leave_update' leave.id 'approve' %}" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-md text-sm">Approve</button>
+                        </form>
+                        <form method="post" action="{% url 'admin_leave_update' leave.id 'reject' %}" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md text-sm">Reject</button>
+                        </form>
                         {% else %}
                         <span class="text-gray-500 text-sm">No actions</span>
                         {% endif %}

@@ -2,13 +2,17 @@ from django.urls import path
 from django.contrib.auth import views as auth_views
 from . import views
 
+class AdminLoginView(auth_views.LoginView):
+    template_name = 'adminlogin.html'
+    redirect_authenticated_user = True
+
+    def get_success_url(self):
+        return self.get_redirect_url() or '/adminportal/dashboard/'
+
+
 urlpatterns = [
-    # Custom admin login at /admin/
-    path('login/', auth_views.LoginView.as_view(
-        template_name='adminlogin.html',
-        redirect_authenticated_user=True,
-        next_page='/adminportal/dashboard/'  # fix the redirect URL
-    ), name='admin_login'),
+    # Custom admin login
+    path('login/', AdminLoginView.as_view(), name='admin_login'),
     
     # Dashboard
     path('dashboard/', views.dashboard_view, name='admin_dashboard'),
